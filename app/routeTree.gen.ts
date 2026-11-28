@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './pages/__root'
 import { Route as IndexRouteImport } from './pages/index'
+import { Route as LegalImpressumRouteImport } from './pages/legal/impressum'
+import { Route as Thoughts1RouteImport } from './pages/thoughts/1'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LegalImpressumRoute = LegalImpressumRouteImport.update({
+  id: '/legal/impressum',
+  path: '/legal/impressum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Thoughts1Route = Thoughts1RouteImport.update({
+  id: '/thoughts/1',
+  path: '/thoughts/1',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/legal/impressum': typeof LegalImpressumRoute
+  '/thoughts/1': typeof Thoughts1Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/legal/impressum': typeof LegalImpressumRoute
+  '/thoughts/1': typeof Thoughts1Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/legal/impressum': typeof LegalImpressumRoute
+  '/thoughts/1': typeof Thoughts1Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/legal/impressum' | '/thoughts/1'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/legal/impressum' | '/thoughts/1'
+  id: '__root__' | '/' | '/legal/impressum' | '/thoughts/1'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LegalImpressumRoute: typeof LegalImpressumRoute
+  Thoughts1Route: typeof Thoughts1Route
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/legal/impressum': {
+      id: '/legal/impressum'
+      path: '/legal/impressum'
+      fullPath: '/legal/impressum'
+      preLoaderRoute: typeof LegalImpressumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thoughts/1': {
+      id: '/thoughts/1'
+      path: '/thoughts/1'
+      fullPath: '/thoughts/1'
+      preLoaderRoute: typeof Thoughts1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LegalImpressumRoute: LegalImpressumRoute,
+  Thoughts1Route: Thoughts1Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

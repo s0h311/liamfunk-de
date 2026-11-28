@@ -20,11 +20,17 @@ export default function Navbar({ className }: Props) {
           hi@liamfunk.de
         </a>
 
-        <a href='https://linkedin.com/in/liam-funk/'>
+        <a
+          href='https://linkedin.com/in/liam-funk/'
+          target='_blank'
+        >
           <LinkedInIcon />
         </a>
 
-        <a href='https://github.com/s0h311'>
+        <a
+          href='https://github.com/s0h311'
+          target='_blank'
+        >
           <GithubIcon />
         </a>
       </div>

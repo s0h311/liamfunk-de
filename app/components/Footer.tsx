@@ -9,7 +9,7 @@ export default function Footer({ className }: Props) {
     <footer className={cn('flex items-center justify-between p-3 bg-inverted inverted text-xs', className)}>
       <a href='mailto:hi@liamfunk.de'>hi@liamfunk.de</a>
 
-      <a href='/legal'>Legal</a>
+      <a href='/legal/impressum'>Impressum</a>
     </footer>
   )
 }
